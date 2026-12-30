@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Office Media Kreatif PPI Dunia</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --n:#13294b;
+    --r:#b6131c;
+    --pink:#ffd1e0;
+    --blue:#dbe8f8;
+    --warm:#fff4d9;
+    --bg:#eef2f7;
+    --fg:#13294b;
+    --card:#ffffff;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box;margin:0;font-family:Lexend,system-ui,sans-serif}
+  html,body{height:100%}
+  body{
+    background:linear-gradient(135deg,var(--blue),var(--warm) 55%,var(--pink));
+    color:var(--fg);
+    overflow:hidden;
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  #v{height:100%;position:relative;overflow:hidden}
+  #v canvas{display:block;touch-action:none;width:100%;height:100%}
+  button{cursor:pointer;border:0;font:inherit;transition:filter .15s,transform .15s}
+  button:hover,button:focus-visible{filter:brightness(1.08);outline:3px solid #f5b301}
+  button:active{transform:scale(.97)}
+  header{
+    position:absolute;top:10px;left:10px;right:10px;
+    display:flex;gap:8px;justify-content:flex-end;align-items:center;z-index:3;
+    pointer-events:none;
+  }
+  header .b{pointer-events:auto;box-shadow:0 4px 12px #13294b28}
+  .b{
+    background:var(--n);color:#fff;border-radius:10px;
+    padding:9px 13px;font-size:13px;font-weight:600;
+  }
+  .b.sec{background:#4f6d9a}
+  .b.red{background:var(--r)}
+  .b.pink{background:#b0235f}
+  nav{
+    position:absolute;bottom:10px;left:0;right:0;
+    display:flex;gap:7px;overflow-x:auto;padding:6px 10px;z-index:3;
+    scrollbar-width:none;
+  }
+  nav::-webkit-scrollbar{display:none}
+  nav .b{white-space:nowrap;box-shadow:0 4px 12px #13294b28}
+  dialog{
+    margin:auto;width:min(740px,94vw);max-height:88vh;
+    border:0;border-radius:16px;padding:18px;
+    background:var(--card);color:var(--fg);overflow-y:auto;
+    box-shadow:0 18px 48px #13294b45;
+  }
+  dialog::backdrop{background:#0b152699;backdrop-filter:blur(3px)}
+  h2{font-size:20px;margin:4px 0 10px;color:var(--n)}
+  h3{margin:14px 0 8px;font-size:15px;color:var(--n);border-bottom:2px solid var(--pink);padding-bottom:4px}
+  p{line-height:1.6;font-size:14px;margin:6px 0}
+  .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+  .c{
+    border:1px solid #d5dceb;border-radius:10px;padding:9px;
+    font-size:12px;line-height:1.5;background:#fafcff;
+  }
+  .c img,.ph,video,.ag img{
+    width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;display:block;
+  }
+  .ph{background:#e7edf5;color:#526580;display:grid;place-items:center;text-align:center;padding:6px}
+  .meta{display:block;font-size:11px;color:#5a6b84;margin-top:3px}
+  textarea,input[type=text],input[type=password],input[type=date],select{
+    width:100%;padding:10px 12px;margin:5px 0 10px;font-size:15px;
+    border-radius:10px;border:1px solid #b6c2d6;background:#fff;color:var(--fg);
+  }
+  label.fld{display:block;font-size:13px;font-weight:600;color:var(--n);margin-top:4px}
+  #in{
+    position:fixed;inset:0;
+    background:linear-gradient(155deg,#13294b 0%,#223f6e 55%,#5b2038 100%);
+    color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:16px;z-index:9;text-align:center;padding:24px;
+  }
+  #in .logos{
+    background:#fff;border-radius:16px;padding:12px;
+    display:flex;gap:12px;align-items:center;box-shadow:0 12px 30px #0004;
+  }
+  #in .logos img{
+    width:112px;height:112px;object-fit:contain;
+    border:3px solid #d4af5a;border-radius:12px;padding:6px;background:#fff;
+  }
+  #in h1{font-size:clamp(22px,4vw,30px);font-weight:800;letter-spacing:.3px}
+  #in p{color:#ffe9c2;max-width:440px;margin:0}
+  #hi{
+    position:fixed;top:64px;left:12px;right:12px;max-width:460px;margin:auto;
+    text-align:center;background:#fff4d9f5;color:#13294b;
+    border:2px solid #d4af5a;border-radius:14px;padding:12px 16px;
+    font-weight:600;pointer-events:none;z-index:5;box-shadow:0 10px 26px #0002;
+  }
+  #back{position:sticky;top:0;z-index:5;margin-bottom:8px;background:var(--n)}
+  .msg-ok{color:#1b6e44;font-weight:600;background:#e6f7ee;padding:8px 10px;border-radius:8px;margin:8px 0}
+  .msg-err{color:#b6131c;font-weight:600;background:#fdeaea;padding:8px 10px;border-radius:8px;margin:8px 0}
+  .saran-item{border-left:4px solid var(--pink);background:#fff9fb;padding:10px 12px;border-radius:8px;margin:8px 0}
+</style>
+</head>
+<body>
+<div id="v">
+  <header>
+    <button class="b" id="mus">Musik hujan: mati</button>
+  </header>
+  <nav id="nav"></nav>
+</div>
+
+<!-- Overlay sambutan dengan dua logo permanen -->
+<div id="in">
+  <div class="logos">
+    <img id="logo1" alt="Logo PPI Dunia" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' rx='20' fill='%23ffffff'/%3E%3Cpath d='M80 12 L138 30 L138 92 C138 124 108 142 80 150 C52 142 22 124 22 92 L22 30 Z' fill='%23b6131c' stroke='%2313294b' stroke-width='6'/%3E%3Cpath d='M80 22 L128 37 L128 90 C128 117 102 132 80 139 C58 132 32 117 32 90 L32 37 Z' fill='%23b6131c' stroke='%23ffffff' stroke-width='3'/%3E%3Ctext x='80' y='64' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='22'%3EPPI%3C/text%3E%3Ctext x='80' y='88' text-anchor='middle' fill='%23ffd97d' font-family='sans-serif' font-weight='700' font-size='18'%3EDUNIA%3C/text%3E%3Ccircle cx='80' cy='112' r='16' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Cellipse cx='80' cy='112' rx='8' ry='16' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Cline x1='64' y1='112' x2='96' y2='112' stroke='%23ffffff' stroke-width='2.5'/%3E%3C/svg%3E">
+    <img id="logo2" alt="Kabinet Pelajar Merdeka Mendunia" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' rx='20' fill='%2313294b'/%3E%3Cpath d='M80 18 L98 60 L142 80 L98 100 L80 142 L62 100 L18 80 L62 60 Z' fill='%23b6131c'/%3E%3Ccircle cx='80' cy='80' r='32' fill='%23ffffff' stroke='%23d4af5a' stroke-width='4'/%3E%3Ctext x='80' y='74' text-anchor='middle' fill='%2313294b' font-family='sans-serif' font-weight='800' font-size='13'%3EMEDKRE%3C/text%3E%3Ctext x='80' y='92' text-anchor='middle' fill='%23b6131c' font-family='sans-serif' font-weight='800' font-size='15'%3E2027%3C/text%3E%3C/svg%3E">
+  </div>
+  <h1>Selamat datang di ruang kerja Media Kreatif</h1>
+  <p>Kabinet Pelajar Merdeka Mendunia &bull; Direktorat Pengembangan Talenta dan Sumber Daya Manusia</p>
+  <button class="b red" style="font-size:16px;padding:12px 24px" id="go">Masuk kantor</button>
+</div>
+
+<dialog id="d">
+  <button class="b" id="back" type="button">← Kembali bekerja</button>
+  <div id="m"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAdDGwVoLjicTXEWPBetBvgAxyPIsOKWCQ",
+    authDomain: "office-medkre2027-7f4bd.firebaseapp.com",
+    projectId: "office-medkre2027-7f4bd",
+    storageBucket: "office-medkre2027-7f4bd.firebasestorage.app",
+    messagingSenderId: "762748014601",
+    appId: "1:762748014601:web:457ff359ed8021ab17e8d8",
+    measurementId: "G-WPMPV7KDT7"
+  };
+
+  let db = null;
+  try {
+    const app = initializeApp(firebaseConfig);
+    db = getFirestore(app);
+  } catch (e) {
+    console.error("Firebase init error:", e);
+  }
+
+  const $=i=>document.getElementById(i);
+  const d=$('d'),m=$('m'),V=$('v');
+  $('back').onclick=()=>d.close();
+
+  const el=(t,p,a={})=>{
+    const e=document.createElement(t);
+    Object.keys(a).forEach(k=>{
+      if(k==='style')e.style.cssText=a[k];
+      else if(k in e)e[k]=a[k];
+      else e.setAttribute(k,a[k]);
+    });
+    if(p)p.appendChild(e);
+    return e;
+  };
+
+  /* =========================
+     DATA 27 PENGURUS
+     ========================= */
+  const L='Lithuania',T='Tiongkok',Q='Turki',E='PPMI Mesir',RU='PERMIRA Rusia';
+  const P=x=>(x===E||x===RU)?x:'PPI '+x;
+  const DIV=[
+    ['Pimpinan Direktorat',['Muhammad Allaam Falih',L,'Direktur'],['Rana Zalikha Bakri',T,'Wakil Direktur'],['Ade Fajar Wicaksono','Prancis','Sekretaris']],
+    ['Minat dan Bakat',['Elang Muhammad Tzar Kusumah Jannata',Q],['Ahmad Akmal Fauzi',RU],['Rifki Nurirawan','India'],['Najma Fakhriya Karima',E],['Zahra Azkia Mustaqim',E],['Bendara Raden Haryo Bayu Lindu Mukti',E]],
+    ['Karir dan Profesionalisme',['Fahmi Habibie Salam',T],['Meutiah Mahulauw',RU],['Dzakiyyah Nafiatul Manahil','UEA'],['Mohamad Virli Okto',E],['Sudirman',E],['Faishal Humaidi',T]],
+    ['PPI Institute',['Muhammad Haeqhall','Bosnia & Herzegovina'],['Ahmad Faiz Natama Tamba',E],['Deanaz Indira Shifra Gustiary',Q],['Akbar Ash Shidqi',E],['Muhammad Farhan','Maroko'],['Mursalin',E]],
+    ['Media dan Kreatif',['Neisya Azaria Adinda Putri',Q],['Faza Qolbi Said',T],['Michelle Teresa',T],['Muhammad','Yaman'],['Fawwaz Ahmadinejad','Maroko'],['Rara Ingrid Admadja',Q]]
+  ];
+  const ALL=[];
+  DIV.forEach(([b,...l])=>l.forEach((x,i)=>ALL.push({n:x[0],p:P(x[1]),b,j:x[2]||(i?'Anggota':'Kepala Bidang')})));
+
+  /* =========================
+     PENYIMPANAN KENANGAN LOKAL
+     ========================= */
+  const store={
+    get:(k,def)=>{try{const v=localStorage.getItem('ppid_'+k);return v?JSON.parse(v):def}catch{return def}},
+    set:(k,v)=>{
+      try{localStorage.setItem('ppid_'+k,JSON.stringify(v));return true}
+      catch{showMsg('Memori browser penuh. Hapus sebagian foto atau gunakan foto berukuran lebih kecil.');return false}
+    }
+  };
+
+  let admin=false,cam=null;
+  let activeModal='';
+  let book={};
+  let agenda=[];
+  let kenangan=store.get('kenangan',[]);
+  let saranList=[];
+
+  /* Sinkronisasi Real-Time Firebase Firestore */
+  if(db){
+    onSnapshot(collection(db,'medkre_buku'),snap=>{
+      const next={};
+      snap.forEach(docSnap=>{
+        const data=docSnap.data();
+        if(data&&data.data)next[docSnap.id]=data.data;
+      });
+      book=next;
+      if(d.open&&activeModal==='buku')buku();
+      if(d.open&&activeModal==='unduhFoto')unduhFoto();
+    },err=>console.error('Buku sync error:',err));
+
+    onSnapshot(query(collection(db,'medkre_agenda'),orderBy('at','desc')),snap=>{
+      agenda=snap.docs.map(docSnap=>({id:docSnap.id,...docSnap.data()}));
+      if(d.open&&activeModal==='mading')mading();
+    },err=>console.error('Agenda sync error:',err));
+
+    onSnapshot(query(collection(db,'medkre_saran'),orderBy('at','desc')),snap=>{
+      saranList=snap.docs.map(docSnap=>({id:docSnap.id,...docSnap.data()}));
+      if(d.open&&activeModal==='saran')saran();
+    },err=>console.error('Saran sync error:',err));
+  }
+
+  const fmtDate=ts=>ts?new Date(ts).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'';
+  const fmtAgendaDate=(val,fallbackTs)=>{
+    if(val){
+      const parts=String(val).split('-');
+      if(parts.length===3){
+        const dt=new Date(Number(parts[0]),Number(parts[1])-1,Number(parts[2]));
+        if(!isNaN(dt.getTime()))return dt.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+      }
+      return val;
+    }
+    return fallbackTs?fmtDate(fallbackTs):'';
+  };
+
+  function showMsg(t,ok=false){
+    let e=$('msg');
+    if(!e){e=el('p',m,{id:'msg'})}
+    e.className=ok?'msg-ok':'msg-err';
+    e.textContent=t;
+    e.scrollIntoView({block:'nearest'});
+    if(!d.open)d.showModal();
+  }
+  const stopCam=()=>{if(cam){cam.getTracks().forEach(t=>t.stop());cam=null}};
+  function openModal(title,fn,key=''){
+    stopCam();
+    activeModal=key;
+    m.innerHTML='';
+    el('h2',m,{textContent:title});
+    if(fn)fn();
+    if(!d.open)d.showModal();
+  }
+  d.addEventListener('close',()=>{stopCam();admin=false;activeModal=''});
+
+  const text=(t,p=m)=>el('p',p,{textContent:t});
+  const btn=(p,t,f,cls='b')=>el('button',p,{className:cls,type:'button',textContent:t,onclick:f,style:'margin:4px 6px 0 0'});
+  function fileBtn(p,label,f){
+    const l=el('label',p,{className:'b sec',textContent:label,style:'display:inline-block;cursor:pointer;margin:4px 6px 0 0'});
+    el('input',l,{type:'file',accept:'image/*',hidden:true,onchange:e=>e.target.files&&e.target.files[0]&&f(e.target.files[0])});
+  }
+  function makeCanvas(src,w,h){
+    const c=document.createElement('canvas');c.width=w;c.height=h;
+    const sw=src.videoWidth||src.width,sh=src.videoHeight||src.height;
+    const k=Math.max(w/sw,h/sh);
+    c.getContext('2d').drawImage(src,(w-sw*k)/2,(h-sh*k)/2,sw*k,sh*k);
+    return c;
+  }
+  const loadImg=s=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=s});
+  function saveImg(name,c){const a=document.createElement('a');a.download=name;a.href=c.toDataURL('image/jpeg',.9);a.click()}
+
+  /* =========================
+     1. BUKU KABINET (ONLINE)
+     ========================= */
+  async function setPhoto(i,src){
+    const dataUrl=makeCanvas(src,480,600).toDataURL('image/jpeg',.72);
+    book['m'+i]=dataUrl;
+    if(!db){showMsg('Database belum terhubung.');return}
+    try{
+      showMsg('⏳ Mengunggah foto ke cloud...',true);
+      await setDoc(doc(db,'medkre_buku','m'+i),{
+        data:dataUrl,
+        nama:ALL[i].n,
+        at:Date.now()
+      });
+      buku();
+      showMsg('✅ Foto tersimpan online & terlihat di semua perangkat.',true);
+    }catch(e){
+      console.error(e);
+      showMsg('Gagal mengunggah foto ke database: '+e.message);
+    }
+  }
+  async function downloadCard(i){
+    const a=ALL[i],c=document.createElement('canvas');c.width=1080;c.height=1350;
+    const x=c.getContext('2d');
+    x.drawImage(await loadImg(book['m'+i]),0,0,1080,1350);
+    x.fillStyle='#13294bee';x.fillRect(0,1080,1080,270);
+    x.fillStyle='#fff';x.textAlign='center';
+    x.font='600 48px Lexend,sans-serif';x.fillText(a.n,540,1160,1020);
+    x.font='34px Lexend,sans-serif';x.fillText(a.j+' '+a.b,540,1225,1020);x.fillText(a.p,540,1285);
+    saveImg(a.n+'.jpg',c);
+  }
+  function buku(){
+    openModal('Buku kabinet & struktur organisasi',()=>{
+      text('Cari namamu, lalu unggah fotomu. '+Object.keys(book).length+' dari 27 foto sudah masuk (tersinkronisasi online).');
+      let i=0;
+      DIV.forEach(([b,...l])=>{
+        el('h3',m,{textContent:b});
+        const g=el('div',m,{className:'g'});
+        l.forEach(()=>{
+          const k=i++,a=ALL[k],c=el('div',g,{className:'c'}),f=book['m'+k];
+          f?el('img',c,{src:f,alt:a.n}):el('div',c,{className:'ph',textContent:'Belum ada foto'});
+          el('b',c,{textContent:a.n,style:'display:block;margin-top:6px'});
+          el('div',c,{textContent:a.j});
+          el('div',c,{className:'meta',textContent:a.p});
+          fileBtn(c,f?'Ganti foto':'Unggah foto',async F=>{
+            const bmp=await createImageBitmap(F);setPhoto(k,bmp);
+          });
+        });
+      });
+    },'buku');
+  }
+
+  /* =========================
+     2. PHOTOBOOTH (GOODMOOD)
+     ========================= */
+  const IMG=[$('logo1').src,$('logo2').src];
+  const BG=[
+    ['PPID 2027','#b6131c','#ffffff','🌍','🎓'],
+    ['MEDKRE 2027','#13294b','#f3cf7a','🎬','📸'],
+    ['GOODMOOD','#ffd1e0','#b0235f','🎀','🧸']
+  ];
+  function strip(k,shots,logo){
+    const[n,bg,ink,a,b]=BG[k];
+    const c=document.createElement('canvas');c.width=600;c.height=1650;
+    const x=c.getContext('2d');
+    x.fillStyle=bg;x.fillRect(0,0,600,1650);
+    x.textAlign='center';x.fillStyle=ink;x.globalAlpha=.22;x.font='800 26px Lexend,sans-serif';
+    for(let y=30,r=0;y<1650;y+=62,r++)for(let i=0;i<4;i++)x.fillText(n,i*185+(r%2?30:110),y);
+    x.globalAlpha=1;
+    for(let i=0;i<3;i++){
+      const y=40+i*450;x.fillStyle='#fff';x.fillRect(30,y-10,540,436);
+      if(shots[i])x.drawImage(shots[i],40,y,520,416);
+      else{x.fillStyle='#eee';x.fillRect(40,y,520,416);x.font='120px sans-serif';x.fillText(i%2?b:a,300,y+250)}
+      x.font='56px sans-serif';x.fillText(i%2?b:a,52,y+30);x.fillText(i%2?a:b,548,y+416);
+    }
+    x.fillStyle='#fff';x.fillRect(30,1400,540,220);
+    if(logo&&logo.width){const w=130*logo.width/logo.height;x.drawImage(logo,300-w/2,1412,w,130)}
+    x.fillStyle=k===2?'#b0235f':'#b6131c';x.font='800 42px Lexend,sans-serif';x.fillText(n,300,1596);
+    return c;
+  }
+  function galeri(){
+    openModal('Kenangan photobooth',()=>{
+      const g=el('div',m,{className:'g'});
+      kenangan.forEach(k=>el('img',g,{src:k.data,alt:'Strip foto',style:'width:100%;border-radius:8px'}));
+      if(!kenangan.length)text('Belum ada kenangan tersimpan.');
+      btn(m,'Foto lagi',booth,'b red');
+    },'galeri');
+  }
+  function booth(){
+    openModal('Photobooth PPI Dunia',()=>{
+      let pick=0,shots=[],run=0,done=null;
+      const s=el('select',m);
+      BG.forEach((b,i)=>el('option',s,{value:i,textContent:b[3]+' '+b[0]}));
+      const note=text('Pilih bingkai (PPID 2027, MEDKRE 2027, atau GOODMOOD), nyalakan kamera, lalu jepret.');
+      const row=el('div',m,{style:'display:flex;gap:8px;justify-content:center;margin:8px 0'});
+      const box=el('div',m,{style:'max-width:260px;margin:auto;border:6px solid #ffd1e0;border-radius:12px;overflow:hidden;background:#000'});
+      const v=el('video',box,{autoplay:true,muted:true,playsInline:true,style:'transform:scaleX(-1);aspect-ratio:5/4;width:100%'});
+      const out=el('img',box,{alt:'Hasil foto',hidden:true,style:'width:100%;display:block'});
+      const thumbs=()=>{
+        row.innerHTML='';
+        for(let i=0;i<3;i++){
+          shots[i]
+            ?el('img',row,{src:shots[i].toDataURL(),alt:'Foto '+(i+1),style:'width:72px;height:58px;border-radius:6px;object-fit:cover'})
+            :el('div',row,{textContent:String(i+1),style:'width:72px;height:58px;border:2px dashed #b6c2d6;border-radius:6px;display:grid;place-items:center;color:#5a6b84'});
+        }
+      };
+      thumbs();
+      const draw=async()=>{
+        if(shots.length<3)return;
+        const logoImg=await loadImg(IMG[0]).catch(()=>null);
+        done=strip(pick,shots,logoImg);
+        out.src=done.toDataURL('image/jpeg',.9);out.hidden=false;v.hidden=true;
+        note.textContent='✅ Frame selesai! Kamu bisa mengunduh atau menyimpan ke Kenangan.';
+      };
+      s.onchange=()=>{pick=+s.value;draw()};
+      btn(m,'Nyalakan kamera',async()=>{
+        try{
+          stopCam();
+          cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}});
+          if(!d.open)return stopCam();
+          v.srcObject=cam;v.hidden=false;out.hidden=true;
+        }catch{showMsg('Kamera tidak bisa dibuka. Gunakan tombol Pilih 3 foto.')}
+      });
+      btn(m,'Jepret 3x',async()=>{
+        if(!v.videoWidth)return showMsg('Nyalakan kamera dulu.');
+        if(run)return;run=1;shots=[];done=null;thumbs();v.hidden=false;out.hidden=true;
+        for(let i=1;i<=3;i++){
+          for(let t=3;t;t--){note.textContent='Foto '+i+' dari 3 dalam '+t+'…';await new Promise(r=>setTimeout(r,850))}
+          if(!cam||!v.isConnected){run=0;return}
+          const c=makeCanvas(v,520,416),f=makeCanvas(c,520,416),g=f.getContext('2d');
+          g.translate(520,0);g.scale(-1,1);g.drawImage(c,0,0);shots.push(f);thumbs();
+        }
+        run=0;draw();
+      },'b red');
+      const l=el('label',m,{className:'b sec',textContent:'Pilih 3 foto',style:'display:inline-block;margin:4px 6px 0 0;cursor:pointer'});
+      el('input',l,{type:'file',accept:'image/*',multiple:true,hidden:true,onchange:async e=>{
+        const F=[...e.target.files].slice(0,3);
+        if(F.length<3)return showMsg('Pilih 3 foto sekaligus.');
+        shots=[];for(const f of F)shots.push(makeCanvas(await createImageBitmap(f),520,416));
+        thumbs();draw();
+      }});
+      btn(m,'Unduh',()=>done?saveImg('photobooth-ppi-dunia.jpg',done):showMsg('Selesaikan frame dulu.'));
+      btn(m,'Simpan ke Kenangan',()=>{
+        if(!done)return showMsg('Selesaikan frame dulu.');
+        kenangan.unshift({data:done.toDataURL('image/jpeg',.72),at:Date.now()});
+        if(store.set('kenangan',kenangan))showMsg('✅ Tersimpan di Kenangan.',true);
+      },'b pink');
+      btn(m,'Lihat Kenangan',galeri);
+    },'booth');
+  }
+
+  /* =========================
+     3. MADING AGENDA (ONLINE)
+     ========================= */
+  function mading(){
+    openModal('Mading agenda',()=>{
+      el('label',m,{className:'fld',textContent:'Nama Kegiatan'});
+      const t=el('input',m,{type:'text',placeholder:'Contoh: Rapat Perdana Medkre',maxLength:120});
+      el('label',m,{className:'fld',textContent:'Tanggal Kegiatan'});
+      const dt=el('input',m,{type:'date',value:new Date().toISOString().slice(0,10)});
+      fileBtn(m,'Tempel foto agenda',async F=>{
+        if(!db){showMsg('Database belum terhubung.');return}
+        const data=makeCanvas(await createImageBitmap(F),480,600).toDataURL('image/jpeg',.7);
+        try{
+          showMsg('⏳ Menyimpan ke mading online...',true);
+          await addDoc(collection(db,'medkre_agenda'),{
+            data,
+            t:t.value.trim()||'Kegiatan Media Kreatif',
+            date:dt.value||'',
+            at:Date.now()
+          });
+          showMsg('✅ Foto ditempel di mading & terlihat semua orang.',true);
+        }catch(e){
+          console.error(e);
+          showMsg('Gagal menempel foto: '+e.message);
+        }
+      });
+      const g=el('div',m,{className:'g ag',style:'margin-top:14px'});
+      agenda.forEach(a=>{
+        const c=el('div',g,{className:'c'});
+        el('img',c,{src:a.data,alt:a.t});
+        el('b',c,{textContent:a.t,style:'display:block;margin-top:6px'});
+        const tgl=fmtAgendaDate(a.date,a.at);
+        if(tgl)el('span',c,{className:'meta',textContent:'📅 '+tgl});
+        btn(c,'Hapus',async()=>{
+          if(!db)return;
+          try{await deleteDoc(doc(db,'medkre_agenda',a.id))}catch(e){showMsg('Gagal menghapus: '+e.message)}
+        },'b sec');
+      });
+      if(!agenda.length)text('Belum ada foto agenda.');
+    },'mading');
+  }
+
+  /* =========================
+     4. KOTAK SARAN (PUBLIK ONLINE)
+     ========================= */
+  function saran(){
+    openModal('Kotak saran media (publik)',()=>{
+      text('Saran yang dikirim akan langsung dipublikasikan di bawah agar dapat dibaca bersama.');
+      const t=el('textarea',m,{rows:4,maxLength:1000,placeholder:'Tulis saran atau ide untuk Bidang Media Kreatif...'});
+      btn(m,'Kirim saran',async()=>{
+        const v=t.value.trim();
+        if(!v)return showMsg('Tulis saran terlebih dahulu.');
+        if(!db){showMsg('Database belum terhubung.');return}
+        try{
+          t.value='';
+          await addDoc(collection(db,'medkre_saran'),{t:v,at:Date.now()});
+          showMsg('✅ Saran berhasil dipublikasikan ke semua perangkat.',true);
+        }catch(e){
+          console.error(e);
+          showMsg('Gagal mengirim saran: '+e.message);
+        }
+      },'b red');
+      el('h3',m,{textContent:'Daftar saran masuk ('+saranList.length+')'});
+      if(!saranList.length)text('Belum ada saran masuk.');
+      saranList.forEach(x=>{
+        const box=el('div',m,{className:'saran-item'});
+        el('p',box,{textContent:x.t,style:'margin:0'});
+        el('span',box,{className:'meta',textContent:'🕒 '+fmtDate(x.at)});
+      });
+    },'saran');
+  }
+
+  /* =========================
+     5. PETA / ASAL PPI PENGURUS
+     ========================= */
+  function peta(){
+    openModal('Asal PPI pengurus',()=>{
+      const n={};ALL.forEach(a=>n[a.p]=(n[a.p]||0)+1);
+      Object.entries(n).sort((a,b)=>b[1]-a[1]).forEach(([k,v])=>{
+        const r=el('div',m,{className:'c',style:'display:flex;justify-content:space-between;align-items:center;font-size:15px;margin-bottom:6px'});
+        el('span',r,{textContent:k});
+        el('b',r,{textContent:v+' orang',style:'color:var(--r)'});
+      });
+      text('Total: '+ALL.length+' orang dari '+Object.keys(n).length+' PPI.');
+    },'peta');
+  }
+
+  /* =========================
+     6. MEJA KETUA (PIN TERSEMBUNYI)
+     ========================= */
+  const TARGET_HASH='7740f71a60d677e39321b544c995271a0841527490315211622015a1c4239650';
+  async function hashPin(s){
+    try{
+      if(window.crypto&&crypto.subtle){
+        const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mk:'+s));
+        return[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+      }
+    }catch{}
+    return '';
+  }
+  async function verifyPin(val){
+    const clean=String(val||'').trim();
+    const h=await hashPin(clean);
+    if(h&&h===TARGET_HASH)return true;
+    return btoa(clean)==='MjQwODA1';
+  }
+  function meja(){
+    openModal('Meja Ketua Media Kreatif',()=>{
+      if(admin){
+        btn(m,'Unduh foto kabinet',unduhFoto);
+        btn(m,'Lihat saran',saran,'b red');
+        btn(m,'Kunci meja',()=>{admin=false;meja()},'b sec');
+        return;
+      }
+      text('Masukkan PIN untuk membuka meja ketua.');
+      const t=el('input',m,{type:'password',inputMode:'numeric',placeholder:'PIN',maxLength:12,autocomplete:'off'});
+      const check=async()=>{
+        if(await verifyPin(t.value)){admin=true;meja()}
+        else{t.value='';showMsg('PIN salah.')}
+      };
+      t.onkeydown=e=>{if(e.key==='Enter')check()};
+      btn(m,'Buka meja',check,'b red');
+    },'meja');
+  }
+  function unduhFoto(){
+    openModal('Unduh foto kabinet',()=>{
+      btn(m,'Kembali ke meja',meja);
+      if(!admin)return;
+      const g=el('div',m,{className:'g',style:'margin-top:10px'});
+      ALL.forEach((a,k)=>{
+        const f=book['m'+k];if(!f)return;
+        const c=el('div',g,{className:'c'});
+        el('img',c,{src:f,alt:a.n});
+        el('b',c,{textContent:a.n,style:'display:block;margin:6px 0'});
+        btn(c,'Unduh',()=>downloadCard(k),'b red');
+      });
+      if(!g.children.length)text('Belum ada foto yang diunggah.');
+    },'unduhFoto');
+  }
+
+  /* =========================
+     7. RUANGAN 3D (THREE.JS r128)
+     ========================= */
+  let G=null,threeOk=false;
+  try{
+    if(typeof THREE==='undefined')throw new Error('Three.js belum termuat');
+    G=new THREE.WebGLRenderer({antialias:true});
+    threeOk=true;
+  }catch{
+    G={domElement:document.createElement('canvas'),shadowMap:{},setPixelRatio(){},setSize(){},render(){}};
+    setTimeout(()=>showMsg('Tampilan 3D tidak tersedia di perangkat ini. Semua menu di bawah tetap dapat digunakan.'),600);
+  }
+  G.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  if(G.shadowMap){G.shadowMap.enabled=true;G.shadowMap.type=THREE.PCFSoftShadowMap}
+  V.prepend(G.domElement);
+
+  const S=threeOk?new THREE.Scene():null;
+  const C=threeOk?new THREE.PerspectiveCamera(55,1,.1,100):null;
+  let globe=null,drawRain=()=>{},drawTV=()=>{};
+  let yaw=0,pitch=-.22;
+
+  function buildNav(){
+    const nav=$('nav');
+    [['Logo',0],['Jendela',Math.PI/2],['Ruang keluarga',Math.PI],['Rak buku',-Math.PI/2]].forEach(([t,a])=>btn(nav,t,()=>{yaw=a},'b sec'));
+    [['Buku',buku],['Photobooth',booth],['Peta',peta],['Mading',mading],['Saran',saran],['Meja ketua',meja]].forEach(([t,f])=>btn(nav,t,f,'b'));
+  }
+  buildNav();
+
+  if(threeOk){
+    S.background=new THREE.Color('#2f2228');
+    S.add(new THREE.HemisphereLight('#fff2d9','#5a3a44',.62));
+    const lamp=(x,y,z,c,i,sh)=>{const l=new THREE.PointLight(c,i,24,1.5);l.position.set(x,y,z);l.castShadow=!!sh;S.add(l)};
+    lamp(0,6.2,1,'#ffdfa8',.75,1);
+    lamp(-6,4.2,-4,'#ffd6e4',.42);
+    lamp(6,4.2,-3,'#cfe2ff',.4);
+    lamp(0,4.5,6.2,'#ffe4b5',.45);
+
+    const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.75,...o});
+    const mesh=(g,c,x,y,z,p=S)=>{const e=new THREE.Mesh(g,c.isMaterial?c:M(c));e.position.set(x,y,z);e.castShadow=e.receiveShadow=true;p.add(e);return e};
+    const bx=(w,h,dp,c,x,y,z,p)=>mesh(new THREE.BoxGeometry(w,h,dp),c,x,y,z,p);
+    const cy=(a,b,h,c,x,y,z,p)=>mesh(new THREE.CylinderGeometry(a,b,h,20),c,x,y,z,p);
+    const ball=(r,c,x,y,z,p)=>mesh(new THREE.SphereGeometry(r,18,14),c,x,y,z,p);
+    const tex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t};
+    const flat=(t,w,h,x,y,z,ry=0,p=S)=>{const e=mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true}),x,y,z,p);e.rotation.y=ry;e.castShadow=false;return e};
+    const group=(f,x=0,y=0,z=0)=>{const g=new THREE.Group();g.position.set(x,y,z);g.userData.f=f;S.add(g);return g};
+    const tag=(t,x,y,z,f)=>{
+      const tx=tex(512,96,(c,w,h)=>{
+        c.fillStyle='#b6131c';c.fillRect(0,0,w,h);
+        c.strokeStyle='#f3cf7a';c.lineWidth=8;c.strokeRect(4,4,w-8,h-8);
+        c.fillStyle='#fff';c.font='600 40px Lexend,sans-serif';
+        c.textAlign='center';c.textBaseline='middle';c.fillText(t,w/2,h/2,w-30);
+      });
+      const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx}));
+      s.position.set(x,y,z);s.scale.set(2,.375,1);s.userData.f=f;S.add(s);
+    };
+    const rnd=(a,b)=>a+Math.random()*(b-a);
+    const COL=['#b6131c','#13294b','#d99a3c','#2f7a62','#7b4b8a','#f7d2df','#89b0de'];
+
+    /* Lantai, karpet, dinding */
+    const wood=tex(512,512,c=>{
+      c.fillStyle='#7b5236';c.fillRect(0,0,512,512);
+      for(let y=-64;y<576;y+=32)for(let x=0;x<512;x+=64){
+        c.save();c.translate(x+32,y);c.rotate((x/64)%2?-.7:.7);
+        c.fillStyle=`hsl(27,44%,${rnd(32,50)}%)`;c.fillRect(-42,-11,84,22);c.restore();
+      }
+    });
+    wood.wrapS=wood.wrapT=THREE.RepeatWrapping;wood.repeat.set(3,3);
+    mesh(new THREE.PlaneGeometry(18,16),M('#fff',{map:wood,roughness:.45}),0,0,0).rotation.x=-Math.PI/2;
+
+    const rug=tex(768,576,(c,w,h)=>{
+      c.fillStyle='#9e334a';c.fillRect(0,0,w,h);
+      [['#ffd1e0',18],['#13294b',44],['#f3cf7a',62]].forEach(([k,i])=>{c.strokeStyle=k;c.lineWidth=12;c.strokeRect(i,i,w-2*i,h-2*i)});
+      for(let x=128;x<w-90;x+=72)for(let y=128;y<h-90;y+=72)for(let a=0;a<4;a++){
+        c.save();c.translate(x,y);c.rotate(a*Math.PI/2+.785);
+        c.fillStyle=a%2?'#ffd1e0':'#f3cf7a';c.beginPath();c.ellipse(21,0,19,9,0,0,7);c.fill();c.restore();
+      }
+    });
+    mesh(new THREE.PlaneGeometry(8,6),M('#fff',{map:rug,roughness:1}),-1,.02,2).rotation.x=-Math.PI/2;
+
+    const paper=tex(256,256,c=>{
+      c.fillStyle='#f3dce4';c.fillRect(0,0,256,256);
+      c.fillStyle='#dce8f7';
+      for(let x=0;x<256;x+=64)for(let y=0;y<256;y+=64){c.save();c.translate(x+32,y+32);c.rotate(.785);c.fillRect(-10,-10,20,20);c.restore()}
+      c.fillStyle='#e8c4cf';for(let x=0;x<256;x+=64)c.fillRect(x,0,3,256);
+    });
+    paper.wrapS=paper.wrapT=THREE.RepeatWrapping;paper.repeat.set(5,3);
+    [[0,-7,0],[-9,0,Math.PI/2],[9,0,-Math.PI/2],[0,8,Math.PI]].forEach(([x,z,r])=>{
+      const g=group(null,x,0,z);g.rotation.y=r;
+      const w=Math.abs(r)===Math.PI/2?16:18;
+      mesh(new THREE.PlaneGeometry(w,12),M('#fff',{map:paper}),0,6,0,g);
+      bx(w,1.6,.12,'#5e3424',0,.8,.06,g);
+      bx(w,.12,.2,'#d4af5a',0,1.65,.1,g);
+      bx(w,.3,.3,'#5b3a25',0,7.85,.1,g);
+    });
+
+    /* Logo & neon */
+    function logo(src,x){
+      const t=tex(560,480,()=>{});
+      bx(3.1,2.7,.14,M('#d4af5a',{metalness:.7,roughness:.3}),x,4.1,-6.9);
+      bx(2.9,2.5,.17,'#fff',x,4.1,-6.9);
+      flat(t,2.8,2.4,x,4.1,-6.8);
+      loadImg(src).then(i=>{
+        const c=t.image.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,560,480);
+        const k=Math.min(500/i.width,420/i.height);
+        c.drawImage(i,280-i.width*k/2,240-i.height*k/2,i.width*k,i.height*k);
+        t.needsUpdate=true;
+      }).catch(()=>{});
+    }
+    logo(IMG[0],-1.7);logo(IMG[1],1.7);
+    const neon=tex(1024,160,c=>{
+      c.font='800 72px Lexend,sans-serif';c.textAlign='center';c.textBaseline='middle';
+      c.shadowColor='#ff7597';c.shadowBlur=28;c.fillStyle='#fff';
+      for(let i=0;i<3;i++)c.fillText('OFFICE MEDIA KREATIF',512,80,980);
+    });
+    bx(7,1.1,.1,'#13294b',0,6.4,-6.93);flat(neon,6.8,1.06,0,6.4,-6.85);
+
+    /* Jendela hujan */
+    const win=document.createElement('canvas');win.width=512;win.height=384;
+    const wc=win.getContext('2d'),wt=new THREE.CanvasTexture(win);
+    const city=Array.from({length:14},(_,i)=>[i*38,rnd(90,220)]);
+    const drops=Array.from({length:120},()=>[rnd(0,512),rnd(0,384),rnd(7,13)]);
+    drawRain=()=>{
+      const g=wc.createLinearGradient(0,0,0,384);
+      g.addColorStop(0,'#0e1a36');g.addColorStop(1,'#46608c');
+      wc.fillStyle=g;wc.fillRect(0,0,512,384);
+      city.forEach(([x,h],i)=>{
+        wc.fillStyle='#0a1124';wc.fillRect(x,384-h,34,h);
+        wc.fillStyle='#ffd27a';
+        for(let y=396-h;y<370;y+=24)if((y+i*7)%3)wc.fillRect(x+7,y,6,9);
+      });
+      wc.strokeStyle='#cfe3ffaa';wc.lineWidth=1.6;wc.beginPath();
+      drops.forEach(dr=>{dr[1]=(dr[1]+dr[2])%400;wc.moveTo(dr[0],dr[1]);wc.lineTo(dr[0]-3,dr[1]+18)});
+      wc.stroke();wt.needsUpdate=true;
+    };
+    [-3.6,1.4].forEach(z=>{
+      const g=group(()=>openModal('Jendela',()=>text('Di luar sedang hujan. Waktu yang pas untuk ide kreatif baru.')),-8.95,4.1,z);
+      g.rotation.y=Math.PI/2;
+      bx(3.7,3.3,.1,'#f6efe2',0,0,0,g);flat(wt,3.4,3,0,0,.07,0,g);
+      bx(.09,3,.08,'#f6efe2',0,0,.1,g);bx(3.4,.09,.08,'#f6efe2',0,0,.1,g);
+      bx(3.9,.18,.5,'#5b3a25',0,-1.72,.2,g);
+      [-1,1].forEach(s=>{for(let i=0;i<3;i++)cy(.13,.2,3.9,'#8e1f2b',s*(1.85+i*.24),-.2,.3,g)});
+      cy(.04,.04,5,'#d4af5a',0,1.82,.3,g).rotation.z=Math.PI/2;
+    });
+
+    /* Rak buku, Photobooth, Mading */
+    const shelf=group(buku,8.55,0,-3);bx(.7,5,4.6,'#5b3a25',0,2.5,0,shelf);
+    for(let r=0;r<4;r++){
+      bx(.1,1,4.3,'#3b2517',-.36,.8+r*1.2,0,shelf);
+      bx(.45,.08,4.5,'#8a5a32',-.5,.28+r*1.2,0,shelf);
+      for(let z=-2.05;z<2;z+=.22){const h=rnd(.65,.95);bx(.3,h,.18,COL[Math.random()*7|0],-.52,.32+h/2+r*1.2,z,shelf)}
+    }
+    tag('📖 Buku Kabinet',7.6,5.5,-3,buku);
+
+    const pb=group(booth,6.8,0,2.4);
+    for(let i=0;i<14;i++)cy(.17,.17,4.4,i%2?'#a3121c':'#8a0f18',1.8,2.3,-1.4+i*.22,pb);
+    mesh(new THREE.TorusGeometry(.55,.09,12,40),M('#fff',{emissive:'#fff0d0'}),0,2.7,0,pb).rotation.y=Math.PI/2;
+    cy(.04,.04,2.2,'#222',0,1.1,0,pb);bx(.25,.3,.4,'#222',0,2.7,0,pb);cy(.55,.6,.5,'#d4af5a',.8,.25,.9,pb);
+    tag('📸 Photobooth',6.6,4.9,2.4,booth);
+    const bulb=new THREE.MeshBasicMaterial({color:'#ffe29a'}),pf=group(booth);
+    for(let i=0;i<=12;i++)ball(.06,bulb,8.55,4.6,1+i*.24,pf);
+    BG.forEach((b,k)=>{
+      const z=4.75+k*.95;bx(.1,2.36,.86,'#d4af5a',8.93,3.2,z,pf);
+      const c=strip(k,[]),t=tex(300,825,x=>x.drawImage(c,0,0,300,825));
+      flat(t,.76,2.14,8.86,3.2,z,-Math.PI/2,pf);ball(.09,bulb,8.8,4.55,z,pf);
+    });
+
+    const md=group(mading,-8.9,3.8,5.7);md.rotation.y=Math.PI/2;
+    bx(3.2,2.4,.1,'#5b3a25',0,0,0,md);bx(3,2.2,.14,'#c99a68',0,0,0,md);
+    for(let i=0;i<6;i++){
+      const g=new THREE.Group();g.position.set(-.95+(i%3)*.95,.5-(i>2)*1,.1);g.rotation.z=rnd(-.13,.13);md.add(g);
+      bx(.75,.85,.02,'#fff',0,0,0,g);bx(.63,.6,.03,COL[i],0,.07,0,g);ball(.05,'#b6131c',0,.4,.04,g);
+    }
+    tag('📌 Mading Agenda',-8.6,5.5,5.7,mading);
+
+    /* Meja ketua */
+    const desk=group(meja,1.6,0,-4.4),GOLD=M('#d4af5a',{metalness:.8,roughness:.25});
+    bx(4.4,.14,1.8,M('#f4efe6',{roughness:.15}),0,1.55,0,desk);bx(4.46,.07,1.86,GOLD,0,1.45,0,desk);
+    [-1.55,1.55].forEach(x=>{
+      bx(1,1.3,1.5,M('#4a1f14',{roughness:.3}),x,.75,0,desk);
+      [.4,.8,1.2].forEach(y=>bx(.4,.06,.05,GOLD,x,y,.79,desk));
+    });
+    bx(2,.6,.08,M('#4a1f14'),0,1.05,.6,desk);
+    flat(tex(512,100,c=>{c.fillStyle='#d4af5a';c.fillRect(0,0,512,100);c.fillStyle='#3a120c';c.textAlign='center';c.font='600 36px Lexend,sans-serif';c.fillText('Ketua Media Kreatif',256,63)}),1.8,.36,0,1.1,.66,0,desk);
+    bx(1.7,1,.08,GOLD,0,2.4,-.35,desk);
+    flat(tex(256,150,c=>{c.fillStyle='#13294b';c.fillRect(0,0,256,150);c.fillStyle='#fff';c.font='600 24px sans-serif';c.fillText('Media & Kreatif',34,82)}),1.58,.9,0,2.4,-.3,0,desk);
+    cy(.05,.3,.35,GOLD,0,1.77,-.4,desk);
+    bx(1,.05,.35,'#eee',0,1.65,.4,desk);bx(1.2,.3,1.1,'#5c1a22',0,.95,-1.4,desk);bx(1.3,2,.3,'#5c1a22',0,2,-1.95,desk);
+    ball(.18,GOLD,0,3.1,-1.95,desk);
+    tag('Meja Ketua Media',1.6,3.35,-4.4,meja);
+
+    /* Sofa, Globe, Kotak Saran */
+    const sit=()=>openModal('Ruang tamu',()=>text('Silakan duduk. Jelajahi Buku Kabinet, Mading Agenda, Photobooth, atau Kotak Saran.'));
+    function sofa(x,z,w,r){
+      const g=group(sit,x,0,z),G1=M('#d4af5a',{metalness:.8,roughness:.25}),V1=M('#7a1f33',{roughness:.95});
+      g.rotation.y=r;bx(w,.4,1.4,V1,0,.55,0,g);bx(w+.6,.08,1.55,G1,0,.32,0,g);
+      bx(w,1.1,.35,V1,0,1.3,-.6,g);[-1,1].forEach(s=>bx(.4,.7,1.45,V1,s*(w/2+.15),.75,0,g));
+    }
+    sofa(-4.9,2,3.6,Math.PI/2);sofa(-1.2,-.9,2.8,0);
+    const tb=group(sit,-1.8,0,2.2);cy(1,1,.12,M('#7a4a2a',{roughness:.25}),0,.8,0,tb);cy(.15,.4,.8,'#d4af5a',0,.4,0,tb);
+
+    const gt=group(peta,1.9,0,1.6);cy(.65,.65,.1,'#5b3a25',0,1.1,0,gt);cy(.09,.3,1.1,'#3b2517',0,.55,0,gt);
+    const earth=tex(512,256,c=>{
+      c.fillStyle='#2b7fc4';c.fillRect(0,0,512,256);c.fillStyle='#7fbf5a';
+      c.beginPath();c.arc(120,90,45,0,7);c.arc(250,120,40,0,7);c.arc(360,95,55,0,7);c.arc(410,185,22,0,7);c.fill();
+    });
+    globe=ball(.55,M('#fff',{map:earth,roughness:.4}),0,2.02,0,gt);
+    tag('🌍 Peta Dunia',1.9,3.05,1.6,peta);
+
+    const ks=group(saran,4.2,0,-.6);
+    bx(.7,1.2,.7,'#5b3a25',0,.6,0,ks);bx(.95,.8,.8,'#b6131c',0,1.6,0,ks);bx(.55,.02,.09,'#111',0,2.01,0,ks);
+    tag('✉️ Kotak Saran',4.2,2.8,-.6,saran);
+
+    /* Tanaman hias */
+    function plant(x,z,s,p=S){
+      cy(.38*s,.28*s,.65*s,'#c4673a',x,.33*s,z,p);
+      for(let i=0;i<14;i++){
+        const l=ball(.24*s,`hsl(${rnd(105,148)},45%,${rnd(28,45)}%)`,x+rnd(-.38,.38)*s,rnd(.8,2)*s,z+rnd(-.38,.38)*s,p);
+        l.scale.set(1,.45,.7);
+      }
+    }
+    plant(-7.8,-5.9,1.4);plant(7.8,-5.9,1.3);plant(-7.8,7.2,1);
+
+    /* Dinding belakang: TV & Dekorasi samping TV */
+    const fw=group(null,0,0,8);fw.rotation.y=Math.PI;
+    bx(5,.9,1,'#5b3a25',0,.45,.7,fw);bx(3.8,2.2,.14,'#111',0,2.4,.3,fw);
+    const tvT=tex(384,216,()=>{});flat(tvT,3.6,2,0,2.4,.4,0,fw);
+
+    [-3.7,3.7].forEach(sx=>{
+      [1.8,3.2].forEach((sy,idx)=>{
+        bx(1.9,.12,.45,'#6b4226',sx,sy,.35,fw);
+        for(let b=0;b<4;b++){
+          bx(.14,.42,.26,COL[(b+idx*2)%COL.length],sx-.65+b*.18,sy+.27,.36,fw);
+        }
+        bx(.46,.56,.05,'#fff',sx+.2,sy+.34,.36,fw);
+        bx(.36,.36,.06,idx?'#ffd1e0':'#dbe8f8',sx+.2,sy+.38,.36,fw);
+        cy(.14,.1,.22,'#c4673a',sx+.68,sy+.17,.36,fw);
+        ball(.15,'#4f8f5b',sx+.68,sy+.36,.36,fw);
+      });
+      cy(.08,.08,.22,GOLD,sx,4.15,.22,fw);
+      ball(.14,new THREE.MeshBasicMaterial({color:'#ffe8b0'}),sx,4.3,.28,fw);
+    });
+    cy(.08,.12,.14,GOLD,-3.7,3.34,.36,fw);
+    cy(.14,.06,.24,GOLD,-3.7,3.52,.36,fw);
+    cy(.28,.32,.12,GOLD,-5.2,.06,.8,fw);
+    cy(.05,.05,3.2,'#4a3222',-5.2,1.65,.8,fw);
+    cy(.42,.62,.65,new THREE.MeshBasicMaterial({color:'#fff3d1'}),-5.2,3.4,.8,fw);
+    plant(5.2,.8,1.25,fw);
+
+    drawTV=t=>{
+      const c=tvT.image.getContext('2d'),k=(t/150|0)%4;
+      const[ic,n]=[['🎨','Desain grafis'],['🎬','Produksi video'],['📸','Fotografi'],['📱','Publikasi media sosial']][k];
+      const q=(t%150)/150,g=c.createLinearGradient(0,0,384,216);
+      g.addColorStop(0,'#13294b');g.addColorStop(1,'#8e1f3b');
+      c.fillStyle=g;c.fillRect(0,0,384,216);c.textAlign='center';
+      c.fillStyle='#fff';c.font='60px sans-serif';c.fillText(ic,192,95+Math.sin(t/15)*7);
+      c.font='600 26px Lexend,sans-serif';c.fillText(n,192,145,360);
+      c.fillStyle='#ffd27a';c.fillRect(0,212,384*q,4);tvT.needsUpdate=true;
+    };
+
+    /* Kontrol kamera & raycast */
+    const view=()=>{
+      const w=V.clientWidth||window.innerWidth,h=V.clientHeight||window.innerHeight;
+      G.setSize(w,h);C.aspect=w/h;C.fov=w<h?68:52;C.updateProjectionMatrix();
+    };
+    window.addEventListener('resize',view);view();
+
+    const E3=G.domElement,ray=new THREE.Raycaster();
+    let px=0,py=0,moved=0;
+    E3.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;moved=0;try{E3.setPointerCapture(e.pointerId)}catch{}});
+    E3.addEventListener('pointermove',e=>{
+      if(!e.buttons)return;
+      const a=e.clientX-px,b=e.clientY-py;
+      moved+=Math.abs(a)+Math.abs(b);px=e.clientX;py=e.clientY;
+      yaw+=a*.006;pitch=Math.max(-.4,Math.min(-.18,pitch+b*.003));
+    });
+    E3.addEventListener('pointerup',e=>{
+      if(moved>10)return;
+      const r=E3.getBoundingClientRect();
+      ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},C);
+      for(const h of ray.intersectObjects(S.children,true)){
+        let o=h.object;while(o&&!o.userData.f)o=o.parent;
+        if(o){o.userData.f();return}
+        break;
+      }
+    });
+
+    let tick=0;
+    (function loop(){
+      requestAnimationFrame(loop);
+      if(globe)globe.rotation.y+=.018;
+      drawTV(tick);
+      if(++tick%2)drawRain();
+      C.position.set(Math.sin(yaw)*3,4.2,.5+Math.cos(yaw)*3);
+      C.rotation.set(pitch,yaw,0,'YXZ');
+      G.render(S,C);
+    })();
+  }
+
+  /* =========================
+     8. MUSIK HUJAN & MELODI
+     ========================= */
+  let ac,timer,rain,on=false;
+  function music(v){
+    on=v;$('mus').textContent='Musik hujan: '+(v?'hidup':'mati');
+    clearInterval(timer);if(rain){try{rain.stop()}catch{};rain=null}
+    if(!v)return;
+    const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+    ac=ac||new A();if(ac.resume)ac.resume();
+    const nb=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),n=nb.getChannelData(0);
+    for(let k=0;k<n.length;k++)n[k]=Math.random()*2-1;
+    rain=ac.createBufferSource();rain.buffer=nb;rain.loop=true;
+    const lp=ac.createBiquadFilter(),vg=ac.createGain();
+    lp.frequency.value=2200;vg.gain.value=.04;
+    rain.connect(lp).connect(vg).connect(ac.destination);rain.start();
+    let k=0;
+    timer=setInterval(()=>{
+      if(k++%24===0){
+        [[262,330,392],[220,262,330],[175,220,262],[196,247,294]][(k/24|0)%4].forEach(q=>{
+          const a=ac.createOscillator(),b=ac.createGain(),n0=ac.currentTime;
+          a.type='triangle';a.frequency.value=q;
+          b.gain.setValueAtTime(.001,n0);b.gain.linearRampToValueAtTime(.02,n0+.8);b.gain.linearRampToValueAtTime(.001,n0+2.8);
+          a.connect(b).connect(ac.destination);a.start(n0);a.stop(n0+2.9);
+        });
+      }
+    },110);
+  }
+  $('mus').onclick=()=>music(!on);
+  $('go').onclick=()=>{
+    const intro=$('in');if(intro)intro.remove();
+    try{music(true)}catch{}
+    const h=el('div',document.body,{id:'hi',textContent:'Selamat datang di ruang kerja Media Kreatif'});
+    setTimeout(()=>h.remove(),4200);
+  };
+</script>
+</body>
+</html>
